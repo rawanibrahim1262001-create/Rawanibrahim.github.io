@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY NEW YEAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:'Cairo',sans-serif}
+.card{background:#ffe4e6;width:94%;max-width:420px;height:92vh;min-height:640px;border:2px solid #d4af37;position:relative;text-align:center;padding:90px 20px 20px;overflow:hidden}
+.stars{position:absolute;top:10px;left:0;right:0;font-size:12px;letter-spacing:16px;color:#800020;opacity:.8}
+.circle{background:#800020;width:115px;height:115px;border-radius:50%;position:absolute;top:-28px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;color:#fff;font-size:72px;font-weight:900;border:3px solid #d4af37;box-shadow:0 12px 25px rgba(0,0,0,.35);z-index:5}
+h1{color:#800020;font-family:'Playfair Display',serif;font-size:54px;line-height:1.1;margin-top:18px}
+.name{color:#800020;font-size:50px;font-weight:900;margin-top:12px}
+.star{font-size:105px;color:#ffd700;-webkit-text-stroke:2.5px #800020;line-height:1;margin:2px 0 10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.message{color:#800020;font-size:23px;line-height:1.9;font-weight:700;margin:8px 0 18px}
+.date{border-top:1.5px solid #800020;border-bottom:1.5px solid #800020;padding:14px 0;color:#800020;font-size:20px;font-weight:900}
+.music-btn{background:#800020;color:#fff;width:68px;height:68px;border-radius:50%;border:2.5px solid #d4af37;position:absolute;bottom:18px;left:18px;font-size:26px;cursor:pointer;display:flex;justify-content:center;align-items:center}
+.music-btn.playing{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hearts-btn{position:absolute;bottom:24px;right:22px;background:transparent;border:none;font-size:34px;cursor:pointer}
+.heart{position:absolute;animation:floatUp 2.5s forwards;pointer-events:none;z-index:10}
+@keyframes floatUp{to{transform:translateY(-380px) rotate(30deg);opacity:0}}
+@media(max-width:480px){h1{font-size:46px}.name{font-size:44px}.message{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="stars">⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐</div>
+<div class="circle">م</div>
+<h1>HAPPY NEW<br>YEAR</h1>
+<div class="name">محمود</div>
+<div class="star">★</div>
+<p class="message">شكراً لأنك في حياتي<br>كل حاجه و كل يوم احلى لأنك.</p>
+<div class="date">Friday, January 1st, 2027</div>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+<button class="hearts-btn" onclick="makeHearts()">❤️</button>
+<audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
+</div>
+<script>
+let isPlaying=false;
+let song=document.getElementById('song');
+let btn=document.getElementById('musicBtn');
+function toggleMusic(){
+if(isPlaying){song.pause();isPlaying=false;btn.innerHTML="🎵";btn.classList.remove('playing')}
+else{song.play();isPlaying=true;btn.innerHTML="⏸";btn.classList.add('playing')}
+}
+function makeHearts(){
+for(let i=0;i<12;i++){
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='❤️';
+heart.style.left=(Math.random()*80+10)+'%';
+heart.style.bottom='40px';
+heart.style.fontSize=(Math.random()*20+18)+'px';
+document.querySelector('.card').appendChild(heart);
+setTimeout(()=>heart.remove(),2500);
+}
+}
+window.onload=function(){setTimeout(makeHearts,800)}
+</script>
+</body>
+</html>
