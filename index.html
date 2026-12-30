@@ -1,65 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HAPPY NEW YEAR</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year, Mahmoud </title>
+<meta name="claude:search" content="كارت رأس السنة 2027 بالعربي والإنجليزي: ختم ونجوم صفرا متحركة، رسالة، أمنيات وأغنية، بخلفية سودا وكروت وردي.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:'Cairo',sans-serif}
-.card{background:#ffe4e6;width:94%;max-width:420px;height:92vh;min-height:640px;border:2px solid #d4af37;position:relative;text-align:center;padding:90px 20px 20px;overflow:hidden}
-.stars{position:absolute;top:10px;left:0;right:0;font-size:12px;letter-spacing:16px;color:#800020;opacity:.8}
-.circle{background:#800020;width:115px;height:115px;border-radius:50%;position:absolute;top:-28px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;color:#fff;font-size:72px;font-weight:900;border:3px solid #d4af37;box-shadow:0 12px 25px rgba(0,0,0,.35);z-index:5}
-h1{color:#800020;font-family:'Playfair Display',serif;font-size:54px;line-height:1.1;margin-top:18px}
-.name{color:#800020;font-size:50px;font-weight:900;margin-top:12px}
-.star{font-size:105px;color:#ffd700;-webkit-text-stroke:2.5px #800020;line-height:1;margin:2px 0 10px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.message{color:#800020;font-size:23px;line-height:1.9;font-weight:700;margin:8px 0 18px}
-.date{border-top:1.5px solid #800020;border-bottom:1.5px solid #800020;padding:14px 0;color:#800020;font-size:20px;font-weight:900}
-.music-btn{background:#800020;color:#fff;width:68px;height:68px;border-radius:50%;border:2.5px solid #d4af37;position:absolute;bottom:18px;left:18px;font-size:26px;cursor:pointer;display:flex;justify-content:center;align-items:center}
-.music-btn.playing{animation:spin 3s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hearts-btn{position:absolute;bottom:24px;right:22px;background:transparent;border:none;font-size:34px;cursor:pointer}
-.heart{position:absolute;animation:floatUp 2.5s forwards;pointer-events:none;z-index:10}
-@keyframes floatUp{to{transform:translateY(-380px) rotate(30deg);opacity:0}}
-@media(max-width:480px){h1{font-size:46px}.name{font-size:44px}.message{font-size:20px}}
+:root{color-scheme:light;--wine:#000;--red:#6e0a1a;--cream:#ffe1e8;--gold:#ffd43b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wine);color:#fff;font:1.3rem/2 Amiri,serif;text-align:center}
+main{max-width:480px;margin:auto}
+section{padding:56px 24px}
+h1,h2,.sign{font-family:'Aref Ruqaa',serif;line-height:1.7}
+h1{font-size:3rem}h2{font-size:2rem}
+.card{background:var(--cream);color:var(--red);margin:64px 18px 0;padding:0 22px 40px;box-shadow:0 0 0 8px var(--cream),0 0 0 9px var(--gold)}
+.seal{width:104px;height:100px;margin:0 auto;transform:translateY(-48px);border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 30%,#a3233a,#4f0612);color:#f3c4c4;font:3rem/100px 'Aref Ruqaa',serif;box-shadow:0 8px 18px #0006}
+svg{width:240px;max-width:100%;fill:none;stroke:var(--red);stroke-width:2}
+.date{font-size:1.5rem;border-block:1px solid var(--red);margin-top:20px}
+.letter{background:var(--cream);color:var(--red)}
+.en{font-family:Georgia,serif}
+h1,.sign{direction:rtl}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:5}
+.stars i{position:absolute;font-style:normal;color:#ffd43b;text-shadow:0 0 4px #b8860b;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{transform:translateY(-14px) rotate(72deg) scale(.6);opacity:.45}}
+@media(prefers-reduced-motion:reduce){.stars i{animation:none}}
+.letter h2{color:var(--red)}
+li{list-style:none;padding:22px 0;border-bottom:1px solid #ffd43b88}
+li::before{content:"♥";display:block;color:#ffd43b}
+ul{padding:0}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div{background:var(--cream);color:var(--red);padding:8px 0;font-size:1rem}
+.count b{display:block;font-size:1.9rem}
+#play{position:fixed;left:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);background:#6e0a1a;color:var(--cream);font-size:1.2rem;cursor:pointer}
+.locked{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;transition:opacity .8s .5s}
+.env{position:relative;width:min(320px,100%);aspect-ratio:3/2;background:#ffe1e8;border-radius:6px;box-shadow:0 14px 30px #000a;perspective:700px}
+.env::before{content:"";position:absolute;inset:0;background:#f6c9d3;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0 0 40%;background:#efb4c1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.env .seal{position:absolute;left:calc(50% - 36px);top:36%;width:72px;height:70px;transform:none;font-size:2rem;line-height:70px;text-align:center}
+#gate.open{opacity:0;pointer-events:none}
+#gate.open .flap{transform:rotateX(180deg)}
+#gate.open .seal{opacity:0}
+#pass{width:200px;text-align:center;font-size:1.4rem;letter-spacing:6px;padding:8px;border-radius:30px;border:1px solid #ffd43b;background:#111;color:#fff}
+#go{font:1.2rem Amiri,serif;padding:4px 36px;border-radius:30px;border:0;background:#6e0a1a;color:#fff;cursor:pointer}
+#err{min-height:2em;color:#ffd43b}
 </style>
 </head>
 <body>
+<main>
 <div class="card">
-<div class="stars">⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐</div>
-<div class="circle">م</div>
-<h1>HAPPY NEW<br>YEAR</h1>
-<div class="name">محمود</div>
-<div class="star">★</div>
-<p class="message">شكراً لأنك في حياتي<br>كل حاجه و كل يوم احلى لأنك.</p>
-<div class="date">Friday, January 1st, 2027</div>
-<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
-<button class="hearts-btn" onclick="makeHearts()">❤️</button>
-<audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
+  <div class="seal">م</div>
+  <h1><span class="en" dir="ltr">HAPPY NEW YEAR</span><br>محمود</h1>
+  <svg viewBox="0 0 120 110" style="width:120px" aria-hidden="true"><path fill="#ffd43b" d="M60 5l14 33 36 3-27 24 8 36-31-19-31 19 8-36L10 41l36-3z"/></svg>
+  <p>نورت أيامي و سنيني <br>يا رب نفضل لبعض أغنية حلوة مهما الزمن غنّى</p>
+  <p class="date">الجمعة ١ يناير ٢٠٢٧</p>
+</div>
+<section></section>
+<section class="letter">
+  <h2>بمناسبة السنة الجديدة</h2>
+  <p>عارف، مهما السنة دي كان فيها إيه، وجودك كان من الحاجات اللي هوّنت عليّا كتير، وأنا ممتنة لكل لحظة جمعتني بيك.</p>
+  <p>حبيت أقولك إنك من أجمل الحاجات اللي حصلتلي في حياتي ، واحن تفاصيل ايامي... <br>بحبك اوي اكتر مما تتخيل يا حموكشه♥️</p>
+  <p class="en" dir="ltr">“I don't need forever to be perfect; I just need it to have you in it🫂❤️.”</p>
+  <p>كل س.</p>
+</section>
+<section>
+  <h2>My wishes for you in 2027 </h2>
+  <ul><li>أولا نبقى سوا طول العمر </li><li>تفضل دايماً أشطر هندسه و تحقق كل أحلامك </li><li>تفضل دايماً مبسوط و ضحكتك تنور حياتنا🫶🏻</li></ul>
+</section>
+<section class="letter">
+  <p class="sign">بتمنى تلاقي كل الحلو اللي زيك حواليك مكان ما تكون<br>حبيبتك .. رورو 🫶🏻</p>
+  <p>(بحبك يا إدارة 🫡♥️)</p>
+  <p class="en" dir="ltr">تأكد لو هفتكر من السنة دي حاجة، هفتكر قلبي كان مبسوط قد إيه بوجودك<br></p>
+  <p class="date" dir="ltr">1/1/2027</p>
+</section>
+</main>
+<div class="stars" aria-hidden="true"></div>
+<button id="play" aria-label="تشغيل الأغنية">▶</button>
+<audio id="song" src="song.mp3" loop preload="metadata"></audio>
+<script>
+const box=document.querySelector('.stars');
+for(let i=0;i<22;i++){const e=document.createElement('i');e.textContent='★';e.style.cssText=`left:${i%2?Math.random()*12:85+Math.random()*11}%;top:${i*4.5}%;font-size:${10+Math.random()*12}px;animation-delay:-${Math.random()*3}s`;box.append(e)}
+const a=document.getElementById('song'),b=document.getElementById('play');
+a.onplay=()=>b.textContent="❚❚";a.onpause=()=>b.textContent="▶";
+b.onclick=()=>a.paused?a.play():a.pause();
+</script>
+<div id="gate">
+  <div class="env"><div class="flap"></div><div class="seal">م</div></div>
+  <input id="pass" type="password" inputmode="numeric" autocomplete="off" aria-label="الباسورد">
+  <button id="go">افتح</button>
+  <p id="err" role="alert"></p>
 </div>
 <script>
-let isPlaying=false;
-let song=document.getElementById('song');
-let btn=document.getElementById('musicBtn');
-function toggleMusic(){
-if(isPlaying){song.pause();isPlaying=false;btn.innerHTML="🎵";btn.classList.remove('playing')}
-else{song.play();isPlaying=true;btn.innerHTML="⏸";btn.classList.add('playing')}
-}
-function makeHearts(){
-for(let i=0;i<12;i++){
-let heart=document.createElement('div');
-heart.className='heart';
-heart.innerHTML='❤️';
-heart.style.left=(Math.random()*80+10)+'%';
-heart.style.bottom='40px';
-heart.style.fontSize=(Math.random()*20+18)+'px';
-document.querySelector('.card').appendChild(heart);
-setTimeout(()=>heart.remove(),2500);
-}
-}
-window.onload=function(){setTimeout(makeHearts,800)}
+(()=>{const g=document.getElementById('gate'),p=document.getElementById('pass');
+document.body.classList.add('locked');
+const open=()=>{const v=p.value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+if(v!=='184'){document.getElementById('err').textContent='الباسورد غلط';return}
+g.classList.add('open');document.body.classList.remove('locked');
+document.getElementById('song').play().catch(()=>{});setTimeout(()=>g.remove(),1500)};
+document.getElementById('go').onclick=open;p.onkeydown=e=>{if(e.key==='Enter')open()}})();
 </script>
 </body>
 </html>
